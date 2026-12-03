@@ -14,10 +14,14 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import CustomCursor from "./components/CustomCursor";
 import AnimatedBackground from "./components/AnimatedBackground";
+import Preloader from "./components/Preloader";
+import CVModal from "./components/CVModal";
+import BackToTop from "./components/BackToTop";
 import { scrollToSection } from "./lib/scrollToSection";
 
 export default function App() {
   const [selectedProject, setSelectedProject] = useState(null);
+  const [cvOpen, setCvOpen] = useState(false);
 
   // Deep links (/#about, refreshed mid-page, shared links) land on the heading
   // with the same offset the navbar uses instead of under the floating pill.
@@ -32,12 +36,13 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-ink text-cream antialiased">
+      <Preloader />
       <div className="noise" aria-hidden="true" />
       <CustomCursor />
       <AnimatedBackground />
       <Navbar />
       <main className="relative z-[2]">
-        <Hero />
+        <Hero onOpenCv={() => setCvOpen(true)} />
         <About />
         <Skills />
         <FeaturedProjects onOpenProject={setSelectedProject} />
@@ -49,6 +54,8 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <BackToTop />
+      <CVModal open={cvOpen} onClose={() => setCvOpen(false)} />
       {selectedProject && (
         <ProjectModal
           project={selectedProject}

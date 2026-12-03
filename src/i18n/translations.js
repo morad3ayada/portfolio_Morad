@@ -19,6 +19,7 @@ export const translations = {
     "hero.bio": "I build production mobile apps that ship to the App Store and Google Play — multi-role platforms, healthcare systems, AI tools, and everything in between. Clean code, real users, measurable impact.",
     "hero.viewWork": "View Work",
     "hero.exploreWork": "Explore My Work",
+    "hero.viewCv": "View CV",
     "hero.downloadCv": "Download CV",
     "hero.yearsExp": "years",
     "hero.flutterSpecialist": "Flutter Specialist",
@@ -122,6 +123,10 @@ export const translations = {
     "common.loading": "Loading...",
     "common.viewMore": "View More",
     "common.learnMore": "Learn More",
+
+    // CV Modal
+    "cv.title": "Curriculum Vitae",
+    "cv.openNewTab": "Open in New Tab",
   },
   ar: {
     // Navbar
@@ -143,6 +148,7 @@ export const translations = {
     "hero.bio": "أبني تطبيقات جوال إنتاجية تُنشر على App Store و Google Play — منصات متعددة الأدوار، أنظمة صحية، أدوات ذكاء اصطناعي، وكل ما بينها. كود نظيف، مستخدمون حقيقيون، تأثير ملموس.",
     "hero.viewWork": "عرض الأعمال",
     "hero.exploreWork": "استكشف أعمالي",
+    "hero.viewCv": "عرض السيرة",
     "hero.downloadCv": "تحميل السيرة",
     "hero.yearsExp": "سنوات",
     "hero.flutterSpecialist": "متخصص Flutter",
@@ -246,5 +252,9 @@ export const translations = {
     "common.loading": "جارٍ التحميل...",
     "common.viewMore": "عرض المزيد",
     "common.learnMore": "اعرف المزيد",
+
+    // CV Modal
+    "cv.title": "السيرة الذاتية",
+    "cv.openNewTab": "فتح في تبويب جديد",
   },
 };

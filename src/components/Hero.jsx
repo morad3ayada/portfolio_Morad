@@ -1,6 +1,6 @@
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDownRight, Mail, Download, Sparkles, MapPin } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
+import { ArrowDownRight, Mail, Download, Eye, Sparkles, MapPin } from "lucide-react";
 import { useContent } from "../data/useContent";
 import { useLanguage } from "../i18n/LanguageContext";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
@@ -12,10 +12,25 @@ const marqueeWords = [
   "Kotlin", "Material Design", "Cross-Platform", "App Store", "Google Play",
 ];
 
-export default function Hero() {
+const rotatingRoles = [
+  "Software Developer",
+  "Flutter Specialist",
+  "Cross-Platform Engineer",
+  ".NET & Firebase Architect",
+];
+
+export default function Hero({ onOpenCv }) {
   const { personalInfo } = useContent();
   const { t } = useLanguage();
+  const [roleIndex, setRoleIndex] = useState(0);
   const ref = useRef(null);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % rotatingRoles.length);
+    }, 2800);
+    return () => clearInterval(id);
+  }, []);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const yBg = useTransform(scrollYProgress, [0, 1], [0, 160]);
   const opacity = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
@@ -61,14 +76,20 @@ export default function Hero() {
               </span>
             </motion.div>
 
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.2 }}
-              className="eyebrow mb-4"
-            >
-              Software Developer
-            </motion.p>
+            <div className="h-6 mb-4 overflow-hidden flex items-center">
+              <AnimatePresence mode="wait">
+                <motion.p
+                  key={rotatingRoles[roleIndex]}
+                  initial={{ opacity: 0, y: 12, filter: "blur(4px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  exit={{ opacity: 0, y: -12, filter: "blur(4px)" }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  className="eyebrow"
+                >
+                  {rotatingRoles[roleIndex]}
+                </motion.p>
+              </AnimatePresence>
+            </div>
 
             <motion.h1
               className="font-display font-extrabold tracking-[-0.03em] leading-[0.98] text-[clamp(2.8rem,7vw,5.4rem)]"
@@ -117,7 +138,14 @@ export default function Hero() {
               >
                 <Sparkles size={17} /> {t("hero.exploreWork")}
               </a>
-              <a href="/cv/Morad_Helmy_CV.docx" download className="btn-ghost">
+              <button
+                type="button"
+                onClick={onOpenCv}
+                className="btn-ghost"
+              >
+                <Eye size={17} className="text-gold-300" /> {t("hero.viewCv")}
+              </button>
+              <a href="/cv/Morad_Helmy_CV.pdf" download="Morad_Helmy_CV.pdf" className="btn-ghost">
                 <Download size={17} /> {t("hero.downloadCv")}
               </a>
             </motion.div>
