@@ -44,31 +44,55 @@ export default function About() {
           {/* Portrait card */}
           <motion.div {...fadeUp(0.05)} className="lg:col-span-5 relative group">
             <div className="card gold-border overflow-hidden rounded-[1.7rem] h-full min-h-[360px] sm:min-h-[440px]">
-              <div className="relative h-full">
-                <img
+              <div className="relative h-full image-sheen">
+                <motion.img
                   src="/Photo/M2.jpg"
                   alt="Morad Ayada"
-                  className="w-full h-full min-h-[360px] sm:min-h-[440px] object-cover object-top group-hover:scale-[1.04] transition-transform duration-700"
+                  initial={{ scale: 1.12, opacity: 0.7 }}
+                  whileInView={{ scale: 1, opacity: 1 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+                  className="w-full h-full min-h-[360px] sm:min-h-[440px] object-cover object-top group-hover:scale-[1.05] transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/35 to-transparent" />
 
                 <div className="absolute bottom-0 inset-x-0 p-6">
-                  <p className="font-display text-xl font-bold text-cream">{personalInfo.name}</p>
-                  <p className="text-gold-300 text-sm mt-1">{personalInfo.subtitle}</p>
+                  <motion.p
+                    initial={{ opacity: 0, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.55, delay: 0.2 }}
+                    className="font-display text-xl font-bold text-cream"
+                  >
+                    {personalInfo.name}
+                  </motion.p>
+                  <motion.p
+                    initial={{ opacity: 0, y: 10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.55, delay: 0.28 }}
+                    className="text-gold-300 text-sm mt-1"
+                  >
+                    {personalInfo.subtitle}
+                  </motion.p>
 
                   <div className="flex flex-wrap gap-2 mt-4">
                     {[
                       { icon: MapPin, text: personalInfo.location },
                       { icon: Calendar, text: `${personalInfo.yearsOfExperience} Years` },
                       { icon: Briefcase, text: t("about.openToWork") },
-                    ].map(({ icon: Icon, text }) => (
-                      <span
+                    ].map(({ icon: Icon, text }, idx) => (
+                      <motion.span
                         key={text}
+                        initial={{ opacity: 0, scale: 0.9, y: 8 }}
+                        whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.45, delay: 0.32 + idx * 0.08 }}
                         className="flex items-center gap-1.5 text-[11px] text-cream/80 bg-white/10 backdrop-blur-md border border-white/15 px-3 py-1.5 rounded-full"
                       >
                         <Icon size={12} className="text-gold-300 shrink-0" />
                         {text}
-                      </span>
+                      </motion.span>
                     ))}
                   </div>
                 </div>
@@ -81,35 +105,54 @@ export default function About() {
             <motion.div {...fadeUp(0.12)} className="card card-hover p-5 sm:p-7">
               <div className="space-y-4">
                 {personalInfo.longBio.map((para, i) => (
-                  <p key={i} className="text-[14.5px] leading-[1.85] text-muted">
+                  <motion.p
+                    key={i}
+                    initial={{ opacity: 0, y: 12, filter: "blur(4px)" }}
+                    whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                    viewport={{ once: true, margin: "-40px" }}
+                    transition={{ duration: 0.6, delay: 0.12 + i * 0.08 }}
+                    className="text-[14.5px] leading-[1.85] text-muted"
+                  >
                     {para}
-                  </p>
+                  </motion.p>
                 ))}
               </div>
             </motion.div>
 
             {/* Stats */}
             <motion.div {...fadeUp(0.2)} className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {personalInfo.stats.map((stat) => (
-                <div key={stat.label} className="card card-hover p-4 text-center">
+              {personalInfo.stats.map((stat, idx) => (
+                <motion.div
+                  key={stat.label}
+                  initial={{ opacity: 0, y: 16, scale: 0.95 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.15 + idx * 0.07 }}
+                  whileHover={{ y: -5, scale: 1.03 }}
+                  className="card card-hover p-4 text-center"
+                >
                   <p className="font-display text-2xl sm:text-[1.7rem] font-extrabold gold-text leading-none">
                     {stat.value}
                   </p>
                   <p className="text-[10.5px] text-faint mt-2 uppercase tracking-wide">{stat.label}</p>
-                </div>
+                </motion.div>
               ))}
             </motion.div>
 
             {/* Highlights */}
             <motion.div {...fadeUp(0.28)} className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {highlights.map(({ icon: Icon, label, desc }, i) => (
-                <div key={label} className={`card card-hover p-4 text-center ${i === 2 ? "col-span-2 sm:col-span-1" : ""}`}>
-                  <span className="grid place-items-center w-9 h-9 rounded-xl bg-gold-400/10 text-gold-300 mx-auto mb-3">
+                <motion.div
+                  key={label}
+                  whileHover={{ y: -4 }}
+                  className={`group card card-hover p-4 text-center ${i === 2 ? "col-span-2 sm:col-span-1" : ""}`}
+                >
+                  <span className="grid place-items-center w-9 h-9 rounded-xl bg-gold-400/10 text-gold-300 mx-auto mb-3 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-gold-400/20 transition-all duration-300">
                     <Icon size={16} />
                   </span>
                   <p className="text-cream text-[12px] font-semibold leading-tight">{label}</p>
                   <p className="text-faint text-[10.5px] mt-1">{desc}</p>
-                </div>
+                </motion.div>
               ))}
             </motion.div>
 

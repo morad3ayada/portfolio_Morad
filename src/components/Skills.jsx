@@ -6,6 +6,7 @@ import {
 import { useContent } from "../data/useContent";
 import SectionHeading from "./SectionHeading";
 import { useLanguage } from "../i18n/LanguageContext";
+import { TechLogo, TechLogoBadge } from "./TechLogos";
 
 const iconMap = { Smartphone, Server, Database, Brain, Palette, Wrench };
 
@@ -16,6 +17,13 @@ export default function Skills() {
   const active = skills[activeTab];
   const ActiveIcon = iconMap[active.icon] || Smartphone;
 
+  // Flatten all learned technologies with their category index for the interactive logo showcase
+  const allTechs = skills.flatMap((cat, catIndex) =>
+    cat.items.map((item) => ({ ...item, catIndex, category: cat.category }))
+  );
+  const rowOne = allTechs.slice(0, Math.ceil(allTechs.length / 2));
+  const rowTwo = allTechs.slice(Math.ceil(allTechs.length / 2));
+
   return (
     <section id="skills" className="section relative overflow-hidden" aria-label="Skills and technologies">
       <div className="aurora top-[6%] left-[-12%] w-[520px] h-[520px] bg-gold-500/10" aria-hidden="true" />
@@ -24,10 +32,10 @@ export default function Skills() {
       <div className="container-x relative">
         <SectionHeading
           index="02"
-          eyebrow="Toolkit"
-          title="The stack behind"
-          accent="every product"
-          description="A focused set of tools I use daily to design, build, and ship production-grade mobile experiences."
+          eyebrow={t("skills.eyebrow") || "Toolkit"}
+          title={t("skills.title") || "The stack behind"}
+          accent={t("skills.titleAccent") || "every product"}
+          description={t("skills.description") || "A focused set of tools I use daily to design, build, and ship production-grade mobile experiences."}
           className="mb-10 sm:mb-14"
         />
 
@@ -38,15 +46,17 @@ export default function Skills() {
               const CatIcon = iconMap[cat.icon] || Smartphone;
               const isActive = activeTab === i;
               return (
-                <button
+                <motion.button
                   key={cat.category}
                   onClick={() => setActiveTab(i)}
+                  whileHover={{ x: 4 }}
+                  whileTap={{ scale: 0.98 }}
                   role="tab"
                   aria-selected={isActive}
                   aria-controls={`skill-panel-${i}`}
                   className={`group relative flex items-center gap-3 shrink-0 lg:w-full lg:flex-1 rounded-2xl px-4 py-3.5 text-left transition-all duration-300 border ${
                     isActive
-                      ? "bg-gold-400/[0.09] border-gold-300/25 text-cream"
+                      ? "bg-gold-400/[0.09] border-gold-300/25 text-cream shadow-[0_10px_30px_-15px_rgba(212,175,55,0.35)]"
                       : "bg-white/[0.02] border-white/[0.05] text-muted hover:text-cream hover:border-gold-200/15"
                   }`}
                 >
@@ -58,10 +68,11 @@ export default function Skills() {
                   {isActive && (
                     <motion.span
                       layoutId="skill-dot"
-                      className="hidden lg:block absolute right-4 w-1.5 h-1.5 rounded-full bg-gold-300"
+                      transition={{ type: "spring", stiffness: 380, damping: 28 }}
+                      className="hidden lg:block absolute right-4 w-1.5 h-1.5 rounded-full bg-gold-300 shadow-[0_0_8px_rgba(212,197,169,0.9)]"
                     />
                   )}
-                </button>
+                </motion.button>
               );
             })}
           </div>
@@ -72,17 +83,22 @@ export default function Skills() {
               key={activeTab}
               id={`skill-panel-${activeTab}`}
               role="tabpanel"
-              initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              exit={{ opacity: 0, y: -14, filter: "blur(6px)" }}
+              initial={{ opacity: 0, y: 18, scale: 0.985, filter: "blur(6px)" }}
+              animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+              exit={{ opacity: 0, y: -14, scale: 0.985, filter: "blur(6px)" }}
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               className="card gold-border p-5 sm:p-8 lg:p-10 lg:min-h-[26.5rem]"
             >
               <div className="flex flex-wrap items-center justify-between gap-4 pb-7 mb-7 border-b border-white/[0.06]">
                 <div className="flex items-center gap-4">
-                  <span className="grid place-items-center w-12 h-12 rounded-2xl bg-gold-400/10 border border-gold-300/20 text-gold-300">
+                  <motion.span
+                    initial={{ scale: 0.8, rotate: -10 }}
+                    animate={{ scale: 1, rotate: 0 }}
+                    transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                    className="grid place-items-center w-12 h-12 rounded-2xl bg-gold-400/10 border border-gold-300/20 text-gold-300"
+                  >
                     <ActiveIcon size={22} />
-                  </span>
+                  </motion.span>
                   <div>
                     <h3 className="font-display text-lg font-semibold text-cream leading-tight">
                       {active.category}
@@ -101,20 +117,29 @@ export default function Skills() {
                 {active.items.map((skill, i) => (
                   <motion.div
                     key={skill.name}
-                    initial={{ opacity: 0, y: 12 }}
+                    initial={{ opacity: 0, y: 14 }}
                     animate={{ opacity: 1, y: 0 }}
+                    whileHover={{ y: -2 }}
                     transition={{ duration: 0.4, delay: 0.05 + i * 0.06 }}
+                    className="group rounded-2xl p-3 -m-3 hover:bg-white/[0.02] transition-colors duration-300"
                   >
-                    <div className="flex items-baseline justify-between mb-2.5">
-                      <span className="text-[13.5px] font-medium text-cream/90">{skill.name}</span>
-                      <span className="font-mono text-[11px] text-gold-300/80">{skill.level}%</span>
+                    <div className="flex items-center justify-between gap-3 mb-2.5">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <TechLogoBadge name={skill.name} size={18} />
+                        <span className="text-[13.5px] font-medium text-cream/90 group-hover:text-gold-200 transition-colors truncate">
+                          {skill.name}
+                        </span>
+                      </div>
+                      <span className="font-mono text-[11px] text-gold-300/80 shrink-0">
+                        {skill.level}%
+                      </span>
                     </div>
                     <div className="h-[6px] rounded-full bg-white/[0.05] overflow-hidden">
                       <motion.div
                         initial={{ width: 0 }}
                         animate={{ width: `${skill.level}%` }}
                         transition={{ duration: 1.1, delay: 0.15 + i * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                        className="h-full rounded-full bg-gradient-to-r from-gold-600 via-gold-400 to-gold-200 shadow-[0_0_12px_rgba(212,175,55,0.45)]"
+                        className="h-full rounded-full bar-shimmer bg-gradient-to-r from-gold-600 via-gold-400 to-gold-200 shadow-[0_0_12px_rgba(212,175,55,0.45)]"
                       />
                     </div>
                   </motion.div>
@@ -128,6 +153,72 @@ export default function Skills() {
             </motion.div>
           </AnimatePresence>
         </div>
+
+        {/* ── Themed Tech Logos Showcase (dual opposite-direction marquee) ── */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-10 sm:mt-14 space-y-3 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+          aria-label="All learned technologies"
+        >
+          {/* Row 1 */}
+          <div className="marquee-track py-1">
+            {[0, 1].map((dup) => (
+              <div key={dup} className="flex items-center gap-3 pr-3 shrink-0" aria-hidden={dup === 1}>
+                {rowOne.map((tech) => {
+                  const isSelected = activeTab === tech.catIndex;
+                  return (
+                    <button
+                      key={`${dup}-r1-${tech.name}`}
+                      type="button"
+                      onClick={() => setActiveTab(tech.catIndex)}
+                      className={`group flex items-center gap-2.5 rounded-2xl px-4 py-2.5 border transition-all duration-300 ${
+                        isSelected
+                          ? "bg-gold-400/[0.10] border-gold-300/35 text-gold-100 shadow-[0_8px_24px_-12px_rgba(212,175,55,0.45)]"
+                          : "bg-surface/80 border-gold-200/10 text-muted hover:text-gold-200 hover:border-gold-300/30 hover:bg-gold-400/[0.06]"
+                      }`}
+                    >
+                      <span className="text-gold-300 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300">
+                        <TechLogo name={tech.name} size={18} />
+                      </span>
+                      <span className="text-[12.5px] font-medium whitespace-nowrap">{tech.name}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
+
+          {/* Row 2 (reverse direction) */}
+          <div className="marquee-track-reverse py-1">
+            {[0, 1].map((dup) => (
+              <div key={dup} className="flex items-center gap-3 pr-3 shrink-0" aria-hidden={dup === 1}>
+                {rowTwo.map((tech) => {
+                  const isSelected = activeTab === tech.catIndex;
+                  return (
+                    <button
+                      key={`${dup}-r2-${tech.name}`}
+                      type="button"
+                      onClick={() => setActiveTab(tech.catIndex)}
+                      className={`group flex items-center gap-2.5 rounded-2xl px-4 py-2.5 border transition-all duration-300 ${
+                        isSelected
+                          ? "bg-gold-400/[0.10] border-gold-300/35 text-gold-100 shadow-[0_8px_24px_-12px_rgba(212,175,55,0.45)]"
+                          : "bg-surface/80 border-gold-200/10 text-muted hover:text-gold-200 hover:border-gold-300/30 hover:bg-gold-400/[0.06]"
+                      }`}
+                    >
+                      <span className="text-gold-300 group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-300">
+                        <TechLogo name={tech.name} size={18} />
+                      </span>
+                      <span className="text-[12.5px] font-medium whitespace-nowrap">{tech.name}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </section>
   );

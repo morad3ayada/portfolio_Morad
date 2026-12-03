@@ -4,6 +4,7 @@ import { ArrowDownRight, Mail, Download, Sparkles, MapPin } from "lucide-react";
 import { useContent } from "../data/useContent";
 import { useLanguage } from "../i18n/LanguageContext";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
+import { TechLogo } from "./TechLogos";
 import { scrollToSection } from "../lib/scrollToSection";
 
 const marqueeWords = [
@@ -70,19 +71,34 @@ export default function Hero() {
             </motion.p>
 
             <motion.h1
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.85, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
               className="font-display font-extrabold tracking-[-0.03em] leading-[0.98] text-[clamp(2.8rem,7vw,5.4rem)]"
             >
-              <span className="block text-cream">Morad</span>
-              <span className="block serif-accent pr-2">Ayada</span>
+              <span className="block overflow-hidden">
+                <motion.span
+                  initial={{ y: "110%", opacity: 0, filter: "blur(8px)" }}
+                  animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
+                  transition={{ duration: 0.8, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                  className="block text-cream"
+                >
+                  Morad
+                </motion.span>
+              </span>
+              <span className="block overflow-hidden">
+                <motion.span
+                  initial={{ y: "110%", opacity: 0, filter: "blur(8px)" }}
+                  animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
+                  transition={{ duration: 0.85, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                  className="block serif-accent pr-2"
+                >
+                  Ayada
+                </motion.span>
+              </span>
             </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.42 }}
+              initial={{ opacity: 0, y: 20, filter: "blur(6px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ duration: 0.75, delay: 0.48 }}
               className="mt-5 sm:mt-6 max-w-xl text-[15px] sm:text-base leading-relaxed text-muted"
             >
               {personalInfo.shortBio}
@@ -137,58 +153,72 @@ export default function Hero() {
 
           {/* ── Right: portrait ── */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, scale: 0.9, y: 24 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
             className="relative flex justify-center lg:justify-end"
           >
-            <div className="relative w-[235px] xs:w-[270px] sm:w-[320px] lg:w-[360px]">
+            <div className="relative w-[235px] xs:w-[270px] sm:w-[320px] lg:w-[360px] float-gentle group">
               {/* orbit rings */}
               <div className="orbit inset-[-22px] spin-slow" aria-hidden="true" />
-              <div className="orbit inset-[-44px] opacity-60" aria-hidden="true" />
+              <div className="orbit inset-[-44px] opacity-60" style={{ animation: "spin-slow 40s linear infinite reverse" }} aria-hidden="true" />
               {/* glow */}
-              <div className="absolute -inset-6 rounded-[2.2rem] bg-gradient-to-tr from-gold-500/25 via-gold-300/10 to-transparent blur-2xl" />
+              <div className="absolute -inset-6 rounded-[2.2rem] bg-gradient-to-tr from-gold-500/25 via-gold-300/10 to-transparent blur-2xl glow-pulse" />
               {/* frame */}
-              <div className="relative rounded-[2rem] overflow-hidden border border-gold-200/20 shadow-[0_40px_100px_-40px_rgba(0,0,0,0.9)]">
+              <div className="relative rounded-[2rem] overflow-hidden border border-gold-200/20 shadow-[0_40px_100px_-40px_rgba(0,0,0,0.9)] image-sheen">
                 <img
                   src={personalInfo.profilePhoto}
                   alt="Morad Ayada"
-                  className="w-full h-[300px] xs:h-[340px] sm:h-[420px] lg:h-[470px] object-cover object-top"
+                  className="w-full h-[300px] xs:h-[340px] sm:h-[420px] lg:h-[470px] object-cover object-top group-hover:scale-[1.04] transition-transform duration-700 ease-out"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
                 <div className="absolute inset-0 ring-1 ring-inset ring-white/5 rounded-[2rem]" />
 
                 {/* floating card */}
-                <div className="absolute bottom-3 left-3 right-3 rounded-2xl glass border border-gold-200/15 px-4 py-3 flex items-center justify-between">
+                <motion.div
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.7, delay: 0.65 }}
+                  className="absolute bottom-3 left-3 right-3 rounded-2xl glass border border-gold-200/15 px-4 py-3 flex items-center justify-between"
+                >
                   <div>
                     <p className="font-display text-[13px] font-semibold text-cream">{t("hero.flutterSpecialist")}</p>
                     <p className="text-[11px] text-muted">{t("hero.crossPlatform")}</p>
                   </div>
                   <span className="grid place-items-center w-9 h-9 rounded-full bg-gold-400/15 text-gold-200">
-                    <Sparkles size={15} />
+                    <Sparkles size={15} className="animate-pulse" />
                   </span>
-                </div>
+                </motion.div>
               </div>
 
               {/* floating badge */}
-              <div className="absolute -top-3 -right-3 sm:-right-5 rounded-2xl bg-gradient-to-br from-gold-100 to-gold-400 text-[#120d00] px-4 py-2.5 shadow-[0_18px_40px_-16px_rgba(212,175,55,0.9)] rotate-3">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.7, rotate: -6 }}
+                animate={{ opacity: 1, scale: 1, rotate: 3 }}
+                transition={{ type: "spring", stiffness: 260, damping: 18, delay: 0.55 }}
+                whileHover={{ scale: 1.08, rotate: 0 }}
+                className="absolute -top-3 -right-3 sm:-right-5 rounded-2xl bg-gradient-to-br from-gold-100 to-gold-400 text-[#120d00] px-4 py-2.5 shadow-[0_18px_40px_-16px_rgba(212,175,55,0.9)] cursor-default"
+              >
                 <p className="font-display text-lg font-extrabold leading-none">2+</p>
                 <p className="font-mono text-[9px] tracking-wider uppercase mt-0.5">{t("hero.yearsExp")}</p>
-              </div>
+              </motion.div>
             </div>
           </motion.div>
         </div>
       </motion.div>
 
-      {/* ── Marquee strip ── */}
+      {/* ── Marquee strip with themed tech logos ── */}
       <div className="relative z-10 w-full mt-10 sm:mt-16 lg:mt-20 border-y border-gold-200/10 bg-white/[0.015] py-3.5 sm:py-4 overflow-hidden">
         <div className="marquee-track">
           {[0, 1].map((dup) => (
             <div key={dup} className="flex items-center shrink-0" aria-hidden={dup === 1}>
               {marqueeWords.map((w) => (
-                <span key={`${dup}-${w}`} className="flex items-center gap-6 px-6">
-                  <span className="font-display text-sm sm:text-base text-muted/70 whitespace-nowrap">{w}</span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-gold-400/50" />
+                <span key={`${dup}-${w}`} className="group flex items-center gap-3 px-6">
+                  <span className="text-gold-300/80 group-hover:text-gold-200 group-hover:scale-110 transition-all duration-300">
+                    <TechLogo name={w} size={17} />
+                  </span>
+                  <span className="font-display text-sm sm:text-base text-muted/80 group-hover:text-cream transition-colors whitespace-nowrap">{w}</span>
+                  <span className="ml-3 w-1.5 h-1.5 rounded-full bg-gold-400/50" />
                 </span>
               ))}
             </div>

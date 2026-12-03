@@ -43,11 +43,12 @@ export default function Experience() {
             return (
               <motion.article
                 key={`${exp.role}-${i}`}
-                initial={{ opacity: 0, y: 26 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 28, filter: "blur(5px)" }}
+                whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.6, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                className="card card-hover relative overflow-hidden p-5 sm:p-7 lg:p-8"
+                transition={{ duration: 0.65, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                whileHover={{ y: -3 }}
+                className="card card-hover relative overflow-hidden p-5 sm:p-7 lg:p-8 group"
               >
                 {/* watermark index */}
                 <span className="pointer-events-none select-none absolute -top-4 right-4 font-display text-[4.5rem] font-extrabold leading-none text-white/[0.03]">

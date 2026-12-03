@@ -61,12 +61,16 @@ export default function GitHub() {
             </div>
 
             <div className="flex lg:flex-col items-center gap-5">
-              <div className="relative">
-                <div className="absolute -inset-4 rounded-[2rem] bg-gold-400/20 blur-2xl" aria-hidden="true" />
+              <motion.div
+                whileHover={{ scale: 1.08, rotate: 4 }}
+                transition={{ type: "spring", stiffness: 260, damping: 18 }}
+                className="relative float-gentle"
+              >
+                <div className="absolute -inset-4 rounded-[2rem] bg-gold-400/20 blur-2xl glow-pulse" aria-hidden="true" />
                 <div className="relative grid place-items-center w-24 h-24 sm:w-28 sm:h-28 rounded-[1.6rem] bg-gradient-to-br from-surface-2 to-ink border border-gold-200/20 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)]">
                   <GithubIcon size={42} className="text-gold-200" />
                 </div>
-              </div>
+              </motion.div>
               <div className="text-center lg:text-center">
                 <p className="font-display font-semibold text-cream text-[15px]">@{username}</p>
                 <p className="font-mono text-[10px] tracking-[0.16em] uppercase text-faint mt-1">GitHub Profile</p>

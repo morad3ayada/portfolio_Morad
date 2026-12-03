@@ -60,19 +60,21 @@ export default function AllProjects({ onOpenProject }) {
             aria-label="Project filters"
           >
             {filters.map((f) => (
-              <button
+              <motion.button
                 key={f.value}
                 onClick={() => setActiveFilter(f.value)}
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.96 }}
                 role="tab"
                 aria-selected={activeFilter === f.value}
                 className={`rounded-full px-4 py-2 text-[12.5px] font-medium border transition-all duration-300 ${
                   activeFilter === f.value
-                    ? "bg-gold-400/10 text-gold-200 border-gold-300/30"
+                    ? "bg-gold-400/15 text-gold-200 border-gold-300/35 shadow-[0_6px_20px_-8px_rgba(212,175,55,0.5)]"
                     : "bg-white/[0.02] text-muted border-white/[0.06] hover:text-cream hover:border-gold-200/20"
                 }`}
               >
                 {f.label}
-              </button>
+              </motion.button>
             ))}
           </motion.div>
         </div>
@@ -98,11 +100,11 @@ export default function AllProjects({ onOpenProject }) {
                     aria-label={`View ${project.name} details`}
                     className="card card-hover group cursor-pointer overflow-hidden h-full flex flex-col"
                   >
-                    <div className="relative aspect-[16/10] overflow-hidden">
+                    <div className="relative aspect-[16/10] overflow-hidden image-sheen">
                       <img
                         src={project.screenshots[0]?.file}
                         alt={`${project.name} — ${project.type}`}
-                        className="w-full h-full object-cover group-hover:scale-[1.07] transition-transform duration-[900ms] ease-out"
+                        className="w-full h-full object-cover group-hover:scale-[1.09] transition-transform duration-[900ms] ease-out"
                         loading="lazy"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0b0b0d] via-[#0b0b0d]/25 to-transparent" />

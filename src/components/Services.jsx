@@ -39,10 +39,11 @@ export default function Services() {
             return (
               <motion.article
                 key={service.title}
-                initial={{ opacity: 0, y: 28 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 28, filter: "blur(5px)" }}
+                whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.6, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.6, delay: i * 0.07, ease: [0.22, 1, 0.36, 1] }}
+                whileHover={{ y: -5 }}
                 className="card card-hover relative overflow-hidden p-5 sm:p-7 flex flex-col justify-between group"
               >
                 {featured && (
@@ -51,7 +52,7 @@ export default function Services() {
 
                 <div className="relative">
                   <div className="flex items-start justify-between mb-5">
-                    <span className={`grid place-items-center rounded-2xl border transition-colors duration-300 ${
+                    <span className={`grid place-items-center rounded-2xl border transition-all duration-300 group-hover:scale-110 group-hover:rotate-3 ${
                       featured
                         ? "w-14 h-14 bg-gradient-to-br from-gold-200 to-gold-500 text-[#120d00] border-transparent shadow-[0_16px_40px_-16px_rgba(212,175,55,0.8)]"
                         : "w-12 h-12 bg-gold-400/10 border-gold-300/20 text-gold-300 group-hover:bg-gold-400/15"
