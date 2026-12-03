@@ -3,6 +3,7 @@ import { MapPin, Calendar, Briefcase, Code2, Layers, Rocket, ArrowUpRight } from
 import { useContent } from "../data/useContent";
 import { useLanguage } from "../i18n/LanguageContext";
 import SectionHeading from "./SectionHeading";
+import { MoradLogo } from "./BrandIcons";
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 28 },
@@ -55,6 +56,10 @@ export default function About() {
                   className="w-full h-full min-h-[360px] sm:min-h-[440px] object-cover object-top group-hover:scale-[1.05] transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/35 to-transparent" />
+
+                <div className="absolute top-4 left-4 rounded-xl glass border border-gold-200/20 px-2.5 py-1.5 text-gold-200/90 pointer-events-none">
+                  <MoradLogo size={24} />
+                </div>
 
                 <div className="absolute bottom-0 inset-x-0 p-6">
                   <motion.p

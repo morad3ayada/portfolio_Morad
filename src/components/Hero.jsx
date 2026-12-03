@@ -3,7 +3,7 @@ import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion"
 import { ArrowDownRight, Mail, Download, Eye, Sparkles, MapPin } from "lucide-react";
 import { useContent } from "../data/useContent";
 import { useLanguage } from "../i18n/LanguageContext";
-import { GithubIcon, LinkedinIcon } from "./BrandIcons";
+import { GithubIcon, LinkedinIcon, MoradLogo } from "./BrandIcons";
 import { TechLogo } from "./TechLogos";
 import { scrollToSection } from "../lib/scrollToSection";
 
@@ -49,6 +49,9 @@ export default function Hero({ onOpenCv }) {
         <div className="aurora bottom-[4%] left-[4%] w-[360px] h-[360px] bg-gold-600/15" />
       </motion.div>
       <div className="absolute inset-0 grid-bg opacity-[0.5] [mask-image:radial-gradient(ellipse_at_center,black,transparent_78%)] pointer-events-none" />
+      <div className="pointer-events-none select-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-gold-300/[0.025]" aria-hidden="true">
+        <MoradLogo size={540} />
+      </div>
 
       <motion.div
         style={{ opacity, scale }}
@@ -207,6 +210,11 @@ export default function Hero({ onOpenCv }) {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
                 <div className="absolute inset-0 ring-1 ring-inset ring-white/5 rounded-[2rem]" />
+
+                {/* transparent logo watermark on portrait */}
+                <div className="absolute top-3.5 left-3.5 rounded-xl glass border border-gold-200/20 px-2.5 py-1.5 text-gold-200/90 pointer-events-none">
+                  <MoradLogo size={24} />
+                </div>
 
                 {/* floating card */}
                 <motion.div

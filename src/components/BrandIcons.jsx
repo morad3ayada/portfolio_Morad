@@ -1,3 +1,32 @@
+export function MoradLogo({ size = 32, className = "" }) {
+  return (
+    <svg
+      width={size}
+      height={Math.round(size * 0.66)}
+      viewBox="0 0 100 66"
+      fill="none"
+      className={className}
+      aria-hidden="true"
+    >
+      {/* Left M chevron */}
+      <path
+        d="M8 58L34 10L48 35.5L41.5 47L34 33L20.5 58H8Z"
+        fill="currentColor"
+      />
+      {/* Right A outer chevron */}
+      <path
+        d="M39 58L66 10L92 58H79.5L66 33L51.5 58H39Z"
+        fill="currentColor"
+      />
+      {/* Right A inner chevron */}
+      <path
+        d="M57.5 58L66 42.5L74.5 58H68.8L66 52.8L63.2 58H57.5Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
 export function GithubIcon({ size = 24, className = "" }) {
   return (
     <svg

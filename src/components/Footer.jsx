@@ -1,5 +1,5 @@
 import { Mail, ArrowUp, Heart } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "./BrandIcons";
+import { GithubIcon, LinkedinIcon, MoradLogo } from "./BrandIcons";
 import { useContent } from "../data/useContent";
 import { scrollToSection } from "../lib/scrollToSection";
 import { useLanguage } from "../i18n/LanguageContext";
@@ -31,9 +31,9 @@ export default function Footer() {
               onClick={(e) => { e.preventDefault(); scrollTo("#home"); }}
               className="inline-flex items-center gap-2.5"
             >
-              <span className="grid place-items-center w-9 h-9 rounded-full overflow-hidden">
-  <img src="/logo.png" alt="Morad Ayada logo" className="w-full h-full object-cover" />
-</span>
+              <span className="grid place-items-center w-9 h-9 rounded-full bg-gold-400/10 border border-gold-300/30 text-gold-200">
+                <MoradLogo size={22} />
+              </span>
               <span className="font-display font-semibold tracking-tight text-[15px] text-cream">
                 Morad<span className="text-gold-300">.</span>
               </span>

@@ -5,6 +5,7 @@ import { scrollToSection } from "../lib/scrollToSection";
 
 import { useLanguage } from "../i18n/LanguageContext";
 import { useTheme } from "../i18n/ThemeContext";
+import { MoradLogo } from "./BrandIcons";
 
 const navLinks = [
   { label: "Home", key: "nav.home", href: "#home" },
@@ -82,9 +83,9 @@ export default function Navbar() {
             onClick={(e) => { e.preventDefault(); scrollTo("#home", "Home"); }}
             className="flex items-center gap-2.5 shrink-0 pl-1"
           >
-            <span className="relative grid place-items-center w-9 h-9 rounded-full overflow-hidden shadow-[0_8px_24px_-8px_rgba(184,168,138,0.8)]">
-  <img src="/logo.png" alt="Morad Ayada logo" className="w-full h-full object-cover" />
-</span>
+            <span className="relative grid place-items-center w-9 h-9 rounded-full bg-gold-400/10 border border-gold-300/30 text-gold-200 shadow-[0_8px_24px_-8px_rgba(184,168,138,0.5)]">
+              <MoradLogo size={22} />
+            </span>
             <span className="flex flex-col leading-none">
               <span className="font-display font-semibold tracking-tight text-[15px] text-cream">
                 Morad<span className="text-gold-300">.</span>

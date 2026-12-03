@@ -5,6 +5,7 @@ import SectionHeading from "./SectionHeading";
 import { useLanguage } from "../i18n/LanguageContext";
 import TiltCard from "./TiltCard";
 import MagneticButton from "./MagneticButton";
+import { MoradLogo } from "./BrandIcons";
 
 function ProjectShowcase({ project, index, onOpen }) {
   const isReversed = index % 2 === 1;
@@ -49,6 +50,11 @@ function ProjectShowcase({ project, index, onOpen }) {
               <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent opacity-80" />
               <div className="absolute inset-0 bg-gradient-to-tr from-gold-500/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               <div className="absolute inset-0 ring-1 ring-inset ring-white/[0.04] rounded-[1.6rem]" />
+
+              {/* subtle brand logo mark on image */}
+              <div className="absolute top-3.5 left-3.5 rounded-xl glass border border-gold-200/20 px-2.5 py-1.5 text-gold-200/85 pointer-events-none">
+                <MoradLogo size={20} />
+              </div>
 
               {/* hover action */}
               <div className="absolute inset-0 grid place-items-center opacity-0 group-hover:opacity-100 transition-all duration-400">

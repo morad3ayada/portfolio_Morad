@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "../i18n/LanguageContext";
+import { MoradLogo } from "./BrandIcons";
 
 export default function Preloader({ onComplete }) {
   const { lang } = useLanguage();
@@ -64,11 +65,10 @@ export default function Preloader({ onComplete }) {
               />
               <div className="absolute inset-0 rounded-full bg-gold-400/25 blur-2xl glow-pulse" />
 
-              <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border border-gold-200/40 bg-[#0b0b0d] p-3 flex items-center justify-center shadow-[0_20px_60px_-15px_rgba(212,175,55,0.7)]">
-                <img
-                  src="/logo.png"
-                  alt="Morad Ayada Logo"
-                  className="w-full h-full object-contain"
+              <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full border border-gold-200/35 bg-surface/60 backdrop-blur-xl flex items-center justify-center shadow-[0_20px_60px_-15px_rgba(212,175,55,0.55)]">
+                <MoradLogo
+                  size={74}
+                  className="text-gold-200 drop-shadow-[0_0_22px_rgba(212,175,55,0.65)]"
                 />
               </div>
             </motion.div>

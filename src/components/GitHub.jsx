@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { ExternalLink, Code2, GitBranch, Star } from "lucide-react";
-import { GithubIcon } from "./BrandIcons";
+import { GithubIcon, MoradLogo } from "./BrandIcons";
 import { personalInfo } from "../data/content";
 
 export default function GitHub() {
@@ -19,6 +19,9 @@ export default function GitHub() {
           <div className="aurora -top-24 -right-16 w-96 h-96 bg-gold-400/20" aria-hidden="true" />
           <div className="absolute inset-0 grid-bg opacity-[0.35] [mask-image:radial-gradient(ellipse_at_70%_30%,black,transparent_70%)] pointer-events-none" />
           <div className="orbit inset-[-120px] opacity-40 hidden sm:block" aria-hidden="true" />
+          <div className="pointer-events-none select-none absolute -bottom-10 right-6 text-gold-300/[0.03]" aria-hidden="true">
+            <MoradLogo size={300} />
+          </div>
 
           <div className="relative grid lg:grid-cols-[1fr_auto] gap-8 lg:gap-10 items-center">
             <div>

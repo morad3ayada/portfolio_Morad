@@ -7,6 +7,7 @@ import { useContent } from "../data/useContent";
 import SectionHeading from "./SectionHeading";
 import { useLanguage } from "../i18n/LanguageContext";
 import { TechLogo, TechLogoBadge } from "./TechLogos";
+import { MoradLogo } from "./BrandIcons";
 
 const iconMap = { Smartphone, Server, Database, Brain, Palette, Wrench };
 
@@ -28,6 +29,9 @@ export default function Skills() {
     <section id="skills" className="section relative overflow-hidden" aria-label="Skills and technologies">
       <div className="aurora top-[6%] left-[-12%] w-[520px] h-[520px] bg-gold-500/10" aria-hidden="true" />
       <div className="absolute inset-0 grid-bg opacity-[0.35] [mask-image:radial-gradient(ellipse_at_50%_30%,black,transparent_75%)] pointer-events-none" />
+      <div className="pointer-events-none select-none absolute -bottom-8 right-[-4%] text-gold-300/[0.025]" aria-hidden="true">
+        <MoradLogo size={380} />
+      </div>
 
       <div className="container-x relative">
         <SectionHeading
