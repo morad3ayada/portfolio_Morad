@@ -64,11 +64,11 @@ export default function Preloader({ onComplete }) {
               />
               <div className="absolute inset-0 rounded-full bg-gold-400/25 blur-2xl glow-pulse" />
 
-              <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border border-gold-200/40 bg-surface shadow-[0_20px_60px_-15px_rgba(212,175,55,0.7)]">
+              <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border border-gold-200/40 bg-[#0b0b0d] p-3 flex items-center justify-center shadow-[0_20px_60px_-15px_rgba(212,175,55,0.7)]">
                 <img
                   src="/logo.png"
                   alt="Morad Ayada Logo"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                 />
               </div>
             </motion.div>
