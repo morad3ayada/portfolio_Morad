@@ -1,9 +1,10 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight, Sun, Moon } from "lucide-react";
 import { scrollToSection } from "../lib/scrollToSection";
 
 import { useLanguage } from "../i18n/LanguageContext";
+import { useTheme } from "../i18n/ThemeContext";
 
 const navLinks = [
   { label: "Home", key: "nav.home", href: "#home" },
@@ -17,6 +18,7 @@ const navLinks = [
 
 export default function Navbar() {
   const { t, lang, setLang } = useLanguage();
+  const { theme, toggleTheme } = useTheme();
   const [active, setActive] = useState("Home");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -118,6 +120,27 @@ export default function Navbar() {
 
           {/* CTA / toggle */}
           <div className="flex items-center gap-2 shrink-0">
+            <motion.button
+              type="button"
+              onClick={toggleTheme}
+              whileHover={{ scale: 1.06 }}
+              whileTap={{ scale: 0.94 }}
+              className="grid place-items-center w-10 h-10 rounded-full bg-white/5 border border-white/10 text-gold-200 hover:bg-white/10 hover:border-gold-300/35 transition-colors"
+              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              title={theme === "dark" ? "Light Mode" : "Dark Mode"}
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={theme}
+                  initial={{ rotate: -45, opacity: 0, scale: 0.7 }}
+                  animate={{ rotate: 0, opacity: 1, scale: 1 }}
+                  exit={{ rotate: 45, opacity: 0, scale: 0.7 }}
+                  transition={{ duration: 0.22 }}
+                >
+                  {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+                </motion.span>
+              </AnimatePresence>
+            </motion.button>
             <button
               onClick={() => setLang(lang === "en" ? "ar" : "en")}
               className="grid place-items-center w-10 h-10 rounded-full bg-white/5 border border-white/10 text-cream hover:bg-white/10 transition-colors font-mono text-[11px] font-semibold"

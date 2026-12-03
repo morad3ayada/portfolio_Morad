@@ -461,3 +461,110 @@ html[dir="rtl"] .font-serif {
 }
 
 @keyframes spin-slow { to { transform: rotate(360deg); } }
+
+/* ══════════════════════ Light Mode Theme ══════════════════════ */
+html.light {
+  color-scheme: light;
+  --color-ink: #f7f4ed;
+  --color-ink-soft: #efeae0;
+  --color-surface: #ffffff;
+  --color-surface-2: #f3ede2;
+  --color-line: rgba(122, 106, 82, 0.16);
+
+  --color-gold-100: #4c3d26;
+  --color-gold-200: #6b5636;
+  --color-gold-300: #8f7245;
+  --color-gold-400: #a58654;
+  --color-gold-500: #bfa270;
+  --color-gold-600: #d8c9ae;
+
+  --color-cream: #171512;
+  --color-muted: #524d44;
+  --color-faint: #7c7569;
+
+  --color-primary: #8f7245;
+  --color-bg-dark: #f7f4ed;
+  --color-bg-card: #ffffff;
+  --color-text-primary: #171512;
+  --color-text-secondary: #3a3630;
+  --color-text-muted: #524d44;
+  --color-glass: rgba(255, 255, 255, 0.78);
+  --color-glass-border: rgba(143, 114, 69, 0.18);
+}
+
+html.light body {
+  background-color: var(--color-ink);
+  color: var(--color-cream);
+}
+
+html.light .card {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.94), rgba(247, 243, 235, 0.92));
+  border-color: rgba(143, 114, 69, 0.16);
+  box-shadow: 0 20px 50px -30px rgba(76, 61, 38, 0.14);
+}
+
+html.light .card-hover:hover {
+  border-color: rgba(143, 114, 69, 0.35);
+  box-shadow: 0 28px 65px -30px rgba(143, 114, 69, 0.25);
+}
+
+html.light .glass {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(143, 114, 69, 0.18);
+}
+
+html.light .glass-pill {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(143, 114, 69, 0.22);
+  box-shadow: 0 12px 45px -18px rgba(76, 61, 38, 0.18);
+}
+
+html.light .btn-ghost {
+  color: var(--color-cream);
+  background: rgba(255, 255, 255, 0.75);
+  border-color: rgba(143, 114, 69, 0.25);
+}
+
+html.light .btn-ghost:hover {
+  background: rgba(143, 114, 69, 0.1);
+  border-color: rgba(143, 114, 69, 0.45);
+  color: var(--color-gold-100);
+}
+
+html.light .chip {
+  color: var(--color-gold-200);
+  background: rgba(143, 114, 69, 0.1);
+  border-color: rgba(143, 114, 69, 0.22);
+}
+
+html.light .tag {
+  color: var(--color-muted);
+  background: rgba(143, 114, 69, 0.08);
+  border-color: rgba(143, 114, 69, 0.14);
+}
+
+html.light .gold-text {
+  background: linear-gradient(120deg, #3f311b 0%, #8f7245 48%, #b3925d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+html.light .serif-accent {
+  background: linear-gradient(120deg, #4c3d26, #8f7245 60%, #b3925d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+html.light .grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(143, 114, 69, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(143, 114, 69, 0.07) 1px, transparent 1px);
+}
+
+html.light ::-webkit-scrollbar-track { background: #f1ece2; }
+html.light ::-webkit-scrollbar-thumb {
+  background: linear-gradient(#a58654, #6b5636);
+  border-color: #f1ece2;
+}

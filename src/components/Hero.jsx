@@ -134,20 +134,26 @@ export default function Hero({ onOpenCv }) {
               <a
                 href="#projects"
                 onClick={(e) => { e.preventDefault(); scrollToSection("#projects"); }}
-                className="btn-gold"
+                className="btn-gold shrink-0"
               >
                 <Sparkles size={17} /> {t("hero.exploreWork")}
               </a>
-              <button
-                type="button"
-                onClick={onOpenCv}
-                className="btn-ghost"
-              >
-                <Eye size={17} className="text-gold-300" /> {t("hero.viewCv")}
-              </button>
-              <a href="/cv/Morad_Helmy_CV.pdf" download="Morad_Helmy_CV.pdf" className="btn-ghost">
-                <Download size={17} /> {t("hero.downloadCv")}
-              </a>
+              <div className="inline-flex items-center gap-2 sm:gap-2.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={onOpenCv}
+                  className="btn-ghost shrink-0"
+                >
+                  <Eye size={17} className="text-gold-300" /> {t("hero.viewCv")}
+                </button>
+                <a
+                  href="/cv/Morad_Helmy_CV.pdf"
+                  download="Morad_Helmy_CV.pdf"
+                  className="btn-ghost shrink-0"
+                >
+                  <Download size={17} /> {t("hero.downloadCv")}
+                </a>
+              </div>
             </motion.div>
 
             <motion.div
